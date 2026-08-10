@@ -2,15 +2,6 @@
 
 Parch Linux Lite is a lightweight edition of Parch Linux built around the **LXQt** desktop environment. It is designed for older computers and low-spec hardware, and runs comfortably on machines with **1 GB of RAM or more**.
 
-## Why LXQt?
-
-LXQt combines a lightweight footprint with a modern, Qt-based interface. It is fast, energy-efficient, and ideal for breathing new life into old hardware:
-
-- **Low RAM usage** — LXQt with the Openbox window manager stays light even while multitasking.
-- **Fast startup** — boots and launches applications quickly.
-- **Familiar desktop** — a classic panel, start menu, and desktop icons that just work.
-- **Full-featured** — file manager, terminal, settings center, and a rich set of apps without the bloat.
-
 ## System Requirements
 
 | Component | Minimum |
@@ -47,12 +38,6 @@ To help low-RAM systems, Lite ships with **zram** (compressed swap in RAM) and *
 - **Compression:** squashfs (xz) for a compact ISO
 
 ## Building the ISO
-
-```bash
-sudo ./build.sh
-```
-
-The build script installs the required tooling (including Parch's `archiso` package) and then runs:
 
 ```bash
 mkarchiso -v iso/
