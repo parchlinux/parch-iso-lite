@@ -159,14 +159,13 @@ parch-kernel-manager
 parch-iso-writer
 parchdroid
 pacman-contrib
-uwsm
 breeze-cursors
 
 #systemutils
 btop
 kate
 mirrorman
-kate
+gnome-text-editor
 thunar
 lxqt-policykit
 xdg-user-dirs
@@ -182,7 +181,6 @@ ttf-vazirmatn
 ttf-vazircode
 ttf-nerd-fonts-symbols-common
 gwenview
-okular
 partitionmanager
 
 #parchlinuxstuff
@@ -218,9 +216,9 @@ papirus-icon-theme
 foot
 noctalia
 playerctl
-gwenview
-elisa
-haruna
+ristretto
+totem
+rhythmbox
 qt6ct-kde
 ttf-google-sans
 ttf-cascadia-code-nerd

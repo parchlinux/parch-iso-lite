@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034
 
-iso_name="Parchlinux-Lte"
+iso_name="Parchlinux-Lite"
 iso_label="PARCHLINUX_LITE_$(date +%Y%m)"
 iso_publisher="Parch Linux <https://parchlinux.com>"
 iso_application="Parch Linux Live/Rescue CD"
