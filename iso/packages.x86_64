@@ -156,14 +156,10 @@ parch-base-config
 pdm
 parch-welcome
 parch-kernel-manager
-parch-iso-writer
-parchdroid
 pacman-contrib
-breeze-cursors
 
 #systemutils
 btop
-kate
 mirrorman
 gnome-text-editor
 thunar
@@ -174,13 +170,12 @@ android-file-transfer
 gvfs-mtp
 broadcom-wl-dkms
 vulkan-radeon
-ark
+file-roller
 unzip
 unrar
 ttf-vazirmatn
 ttf-vazircode
 ttf-nerd-fonts-symbols-common
-gwenview
 partitionmanager
 
 #parchlinuxstuff
@@ -206,10 +201,8 @@ fastfetch
 #labwc
 labwc
 labwc-tweaks
-hyprland
 parch-labwc-config
 xorg-xwayland
-xdg-desktop-portal-hyprland
 qt6-wayland
 qt5-wayland
 papirus-icon-theme
@@ -222,3 +215,7 @@ rhythmbox
 qt6ct-kde
 ttf-google-sans
 ttf-cascadia-code-nerd
+arc-gtk-theme
+gnome-tweaks
+kvantum
+kvantum-qt5
