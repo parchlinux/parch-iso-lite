@@ -1,0 +1,18 @@
+# Parch Linux Lite Edition — parch-installer configuration
+
+[distro]
+name = "Parch Linux"
+edition = "Lite"
+
+[workflow]
+steps = [
+  "welcome",
+  "locale",
+  "keyboard",
+  "parch_settings",
+  "partition",
+  "users",
+  "summary",
+  "install",
+  "finished",
+]

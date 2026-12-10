@@ -98,6 +98,8 @@ python
 python-psutil
 python-systemd
 refind
+gnome-keyring
+parch-refind
 rp-pppoe
 rsync
 rxvt-unicode-terminfo
@@ -176,11 +178,9 @@ unrar
 ttf-vazirmatn
 ttf-vazircode
 ttf-nerd-fonts-symbols-common
-partitionmanager
-
+gparted
 #parchlinuxstuff
-calamares
-calamares-parch
+parch-installer
 os-prober
 paru
 parch-branding
