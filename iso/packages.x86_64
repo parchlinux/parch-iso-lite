@@ -71,13 +71,11 @@ mdadm
 memtest86+
 mkinitcpio
 mkinitcpio-archiso
-mkinitcpio-nfs-utils
 modemmanager
 mtools
 nano
 nbd
 ndisc6
-nfs-utils
 nilfs-utils
 nmap
 ntfs-3g
@@ -115,7 +113,6 @@ squashfs-tools
 sudo
 syslinux
 systemd-resolvconf
-tcpdump
 terminus-font
 testdisk
 tpm2-tss
@@ -135,9 +132,6 @@ wget
 wvdial
 xfsprogs
 xl2tpd
-xorg-server
-xorg-twm
-xorg-xinit
 zsh
 archlinux-keyring
 openssl
@@ -148,7 +142,6 @@ qt6-svg
 qt6-5compat
 
 #Desktop
-xorg
 sddm
 sddm-noctalia-parch
 bash-completion
