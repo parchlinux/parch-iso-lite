@@ -27,11 +27,11 @@ jobs:
         run: mkarchiso -v iso/
       - name: rename iso
         run: mv "$(ls out/*.iso)" out/Parchlinux-${VARIANT}-latest.iso
-      - name: generate md5
+      - name: generate sha512
         run: |
           ISO_FILE="out/Parchlinux-${VARIANT}-latest.iso"
-          md5sum "$ISO_FILE" > out/md5sum.txt
-      - name: upload iso and md5 to s3
+          sha512sum "$ISO_FILE" > out/sha512sum.txt
+      - name: upload iso and sha512 to s3
         env:
           RCLONE_CONFIG_S3_TYPE: s3
           RCLONE_CONFIG_S3_PROVIDER: Other
@@ -41,4 +41,4 @@ jobs:
           RCLONE_CONFIG_S3_REGION: ${{ secrets.S3_REGION }}
         run: |
           rclone copyto "out/Parchlinux-${VARIANT}-latest.iso" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/Parchlinux-${VARIANT}-latest.iso"
-          rclone copyto "out/md5sum.txt" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/md5sum.txt"
+          rclone copyto "out/sha512sum.txt" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/sha512sum.txt"
