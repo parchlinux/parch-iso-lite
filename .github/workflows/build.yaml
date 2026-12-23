@@ -20,22 +20,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install Packages via Pacman
-        run: pacman -Syu --noconfirm; pacman --noconfirm -S git archiso python python-pygithub github-cli reflector p7zip openssh sshpass rsync wget
+        run: pacman -Syu --noconfirm; pacman --noconfirm -S git archiso python python-pygithub github-cli reflector p7zip rclone wget
       - name: Change mirrors
         run: reflector --latest 5 --sort rate --save /etc/pacman.d/mirrorlist
       - name: Build image
         run: mkarchiso -v iso/
-      - name: remove last iso
-        run: sshpass -p "${{ secrets.SSH_PASS }}" ssh -o StrictHostKeyChecking=no parch@${{ secrets.SSH_HOST }} rm -rf /srv/http/${VARIANT}/
-      - name: recreate iso dir
-        run: sshpass -p "${{ secrets.SSH_PASS }}" ssh -o StrictHostKeyChecking=no parch@${{ secrets.SSH_HOST }} mkdir /srv/http/${VARIANT}/
       - name: rename iso
         run: mv "$(ls out/*.iso)" out/Parchlinux-${VARIANT}-latest.iso
       - name: generate md5
         run: |
           ISO_FILE="out/Parchlinux-${VARIANT}-latest.iso"
           md5sum "$ISO_FILE" > out/md5sum.txt
-      - name: upload iso to host
-        run: sshpass -p "${{ secrets.SSH_PASS }}" rsync -r out/Parchlinux-${VARIANT}-latest.iso parch@${{ secrets.SSH_HOST }}:/srv/http/${VARIANT}/
-      - name: upload md5 to host
-        run: sshpass -p "${{ secrets.SSH_PASS }}" rsync -r out/md5sum.txt parch@${{ secrets.SSH_HOST }}:/srv/http/${VARIANT}/
+      - name: upload iso and md5 to s3
+        env:
+          RCLONE_CONFIG_S3_TYPE: s3
+          RCLONE_CONFIG_S3_PROVIDER: Other
+          RCLONE_CONFIG_S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY }}
+          RCLONE_CONFIG_S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_KEY }}
+          RCLONE_CONFIG_S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          RCLONE_CONFIG_S3_REGION: ${{ secrets.S3_REGION }}
+        run: |
+          rclone copyto "out/Parchlinux-${VARIANT}-latest.iso" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/Parchlinux-${VARIANT}-latest.iso"
+          rclone copyto "out/md5sum.txt" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/md5sum.txt"
