@@ -36,6 +36,7 @@ jobs:
           cd out
           sha512sum "${ISO_NAME}" > sha512sum.txt
       - name: upload iso and sha512 to s3
+        shell: bash
         env:
           RCLONE_CONFIG_S3_TYPE: s3
           RCLONE_CONFIG_S3_PROVIDER: Other
