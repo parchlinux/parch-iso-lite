@@ -43,6 +43,7 @@ jobs:
           RCLONE_CONFIG_S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_KEY }}
           RCLONE_CONFIG_S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
           RCLONE_CONFIG_S3_REGION: ${{ secrets.S3_REGION }}
+          RCLONE_CONFIG_S3_NO_CHECK_BUCKET: "true"
         run: |
           rclone copyto "out/${ISO_NAME}" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/${ISO_NAME}"
           rclone copyto "out/sha512sum.txt" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/sha512sum.txt"
