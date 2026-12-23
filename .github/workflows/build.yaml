@@ -26,11 +26,15 @@ jobs:
       - name: Build image
         run: mkarchiso -v iso/
       - name: rename iso
-        run: mv "$(ls out/*.iso)" out/Parchlinux-${VARIANT}-latest.iso
+        run: |
+          ISO_DATE="$(date -u +%Y.%m.%d)"
+          ISO_NAME="Parchlinux-${VARIANT}-${ISO_DATE}.iso"
+          echo "ISO_NAME=${ISO_NAME}" >> "$GITHUB_ENV"
+          mv "$(ls out/*.iso)" "out/${ISO_NAME}"
       - name: generate sha512
         run: |
-          ISO_FILE="out/Parchlinux-${VARIANT}-latest.iso"
-          sha512sum "$ISO_FILE" > out/sha512sum.txt
+          cd out
+          sha512sum "${ISO_NAME}" > sha512sum.txt
       - name: upload iso and sha512 to s3
         env:
           RCLONE_CONFIG_S3_TYPE: s3
@@ -40,5 +44,5 @@ jobs:
           RCLONE_CONFIG_S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
           RCLONE_CONFIG_S3_REGION: ${{ secrets.S3_REGION }}
         run: |
-          rclone copyto "out/Parchlinux-${VARIANT}-latest.iso" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/Parchlinux-${VARIANT}-latest.iso"
+          rclone copyto "out/${ISO_NAME}" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/${ISO_NAME}"
           rclone copyto "out/sha512sum.txt" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/sha512sum.txt"
