@@ -45,5 +45,16 @@ jobs:
           RCLONE_CONFIG_S3_REGION: ${{ secrets.S3_REGION }}
           RCLONE_CONFIG_S3_NO_CHECK_BUCKET: "true"
         run: |
-          rclone copyto "out/${ISO_NAME}" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/${ISO_NAME}"
-          rclone copyto "out/sha512sum.txt" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/sha512sum.txt"
+          RCLONE_FLAGS=(
+            --s3-chunk-size 64M
+            --s3-upload-concurrency 2
+            --timeout 5m
+            --contimeout 1m
+            --low-level-retries 10
+            --retries 5
+            --stats 30s
+            --stats-one-line
+            -v
+          )
+          rclone copyto "${RCLONE_FLAGS[@]}" "out/${ISO_NAME}" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/${ISO_NAME}"
+          rclone copyto "${RCLONE_FLAGS[@]}" "out/sha512sum.txt" "s3:${{ secrets.S3_BUCKET }}/${VARIANT}/sha512sum.txt"
